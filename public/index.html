@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sentence Translator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="card">
+
+    <div class="header">
+      <div class="badge">• Translator</div>
+      <h1>Say it in any language.</h1>
+      <p>Type a sentence, pick your languages, and translate instantly.</p>
+    </div>
+
+    <div class="lang-row">
+      <div class="lang-group">
+        <label for="fromLang">From</label>
+        <select id="fromLang"></select>
+      </div>
+
+      <button id="swapBtn" class="swap-btn" title="Swap languages" aria-label="Swap languages">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 16V4M7 4L3 8M7 4l4 4"/>
+          <path d="M17 8v12m0 0l4-4m-4 4l-4-4"/>
+        </svg>
+      </button>
+
+      <div class="lang-group">
+        <label for="toLang">To</label>
+        <select id="toLang"></select>
+      </div>
+    </div>
+
+    <div class="boxes">
+      <div class="box">
+        <textarea id="inputText" placeholder="Type your sentence here..." maxlength="5000"></textarea>
+        <div class="box-footer">
+          <div class="footer-actions">
+            <button class="icon-btn" id="speakInputBtn" title="Listen" aria-label="Listen to input text">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              </svg>
+            </button>
+            <button class="icon-btn" id="copyInputBtn" title="Copy text" aria-label="Copy input text">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="12" height="12" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span>Copy</span>
+            </button>
+          </div>
+          <span id="charCount">0</span>/5000
+        </div>
+      </div>
+
+      <div class="box">
+        <div id="output" class="output placeholder">Translation will appear here...</div>
+        <div class="box-footer">
+          <div class="footer-actions">
+            <button class="icon-btn" id="speakOutputBtn" title="Listen" aria-label="Listen to translated text">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              </svg>
+            </button>
+            <button class="icon-btn" id="copyOutputBtn" title="Copy translation" aria-label="Copy translated text">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="12" height="12" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span>Copy</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <div id="status" class="status"></div>
+      <button id="translateBtn" class="translate-btn">
+        <span class="btn-text">Translate</span>
+        <span class="btn-spinner"></span>
+      </button>
+    </div>
+
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
